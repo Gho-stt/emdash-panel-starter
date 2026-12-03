@@ -1,12 +1,13 @@
 ---
-import { ed, type Content } from '../lib/content';
-interface Props { content: Content }
-const { t, tEdit, faq } = Astro.props.content;
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
 ---
-<section id="faq" class="border-t border-line">
+<section id={s.anchor} class="border-t border-line" {...ed(s.edit)}>
   <div class="section max-w-3xl">
-    <h2 class="section-title" {...ed(tEdit, 'faq_tytul')}>{t.faq_tytul}</h2>
-    {faq.map((f, i) => (
+    <Naglowek s={s} />
+    {content.faq.map((f, i) => (
       <details class="border-b border-line py-5" open={i === 0} {...ed(f.edit)}>
         <summary class="cursor-pointer text-lg font-semibold"><span {...ed(f.edit, 'pytanie')}>{f.pytanie}</span></summary>
         <p class="mt-3 whitespace-pre-line text-muted" {...ed(f.edit, 'odpowiedz')}>{f.odpowiedz}</p>

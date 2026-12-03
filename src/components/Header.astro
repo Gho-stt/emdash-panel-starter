@@ -1,20 +1,52 @@
 ---
+// Nagłówek: logo, menu z widocznych sekcji („Nazwa w menu” w panelu) i przycisk. Na telefonie menu pod przyciskiem ☰.
 import { ed, type Content } from '../lib/content';
 interface Props { content: Content }
-const { firma, logoUrl, t } = Astro.props.content;
+const { firma, logoUrl, menu, cta } = Astro.props.content;
+const pokazNazwe = !logoUrl || firma.nazwa_przy_logo !== false;
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-  <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-6 py-4">
-    <a href="/" class="flex items-center gap-2 font-bold text-ink no-underline">
-      {logoUrl && <img src={logoUrl} alt="" width="32" height="32" class="size-8 object-contain" />}
-      <span {...ed(firma.edit, 'nazwa')}>{firma.nazwa}</span>
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur" data-header>
+  <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-6 py-3">
+    <a href="/" class="flex min-w-0 items-center gap-3 font-bold text-ink no-underline" aria-label={pokazNazwe ? undefined : firma.nazwa}>
+      {logoUrl && <img src={logoUrl} alt="" class="h-9 w-auto max-w-40 object-contain md:h-10 md:max-w-52" />}
+      {pokazNazwe && <span class="truncate" {...ed(firma.edit, 'nazwa')}>{firma.nazwa}</span>}
     </a>
-    <nav aria-label="Główna" class="hidden gap-6 text-sm md:flex">
-      <a href="/#uslugi" class="text-muted no-underline hover:text-ink">Usługi</a>
-      <a href="/#cennik" class="text-muted no-underline hover:text-ink">Cennik</a>
-      <a href="/#faq" class="text-muted no-underline hover:text-ink">FAQ</a>
-      <a href="/#kontakt" class="text-muted no-underline hover:text-ink">Kontakt</a>
-    </nav>
-    <a href="/#kontakt" class="btn min-h-10 px-4 text-sm">{t.hero_przycisk}</a>
+    {menu.length > 0 && (
+      <nav aria-label="Główna" class="hidden gap-6 text-sm lg:flex">
+        {menu.map((m) => <a href={m.href} class="text-muted no-underline hover:text-ink">{m.label}</a>)}
+      </nav>
+    )}
+    <div class="flex shrink-0 items-center gap-2">
+      {cta && <a href={cta.href} class="btn hidden min-h-10 px-4 text-sm sm:inline-flex">{cta.label}</a>}
+      {menu.length > 0 && (
+        <button type="button" class="grid size-10 cursor-pointer place-items-center rounded-lg border border-line text-ink lg:hidden" aria-expanded="false" aria-controls="menu-mobile" aria-label="Menu" data-menu-btn>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" data-open /><path d="M6 6l12 12M18 6 6 18" data-close class="hidden" /></svg>
+        </button>
+      )}
+    </div>
   </div>
+  {menu.length > 0 && (
+    <nav id="menu-mobile" aria-label="Główna (telefon)" class="hidden border-t border-line bg-bg px-6 pb-6 lg:hidden" data-menu>
+      <ul class="divide-y divide-line">
+        {menu.map((m) => <li><a href={m.href} class="block py-4 text-lg font-semibold text-ink no-underline">{m.label}</a></li>)}
+      </ul>
+      {cta && <a href={cta.href} class="btn mt-4 w-full">{cta.label}</a>}
+    </nav>
+  )}
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = header?.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const panel = header?.querySelector<HTMLElement>('[data-menu]');
+  const toggle = (open: boolean) => {
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    btn.querySelector('[data-open]')?.classList.toggle('hidden', open);
+    btn.querySelector('[data-close]')?.classList.toggle('hidden', !open);
+  };
+  btn?.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
+  panel?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+</script>

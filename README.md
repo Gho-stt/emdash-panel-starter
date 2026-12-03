@@ -10,7 +10,23 @@ Startowy projekt dla stron klientów, w których klient sam edytuje treść:
 - **formularz kontaktowy** przez SMTP (poczta OVH),
 - **hosting**: jeden serwer Node.js (VPS OVH) – baza SQLite i pliki w `data/`, bez zewnętrznych usług.
 
-Sekcje w przykładzie: nagłówek, usługi, cennik, FAQ, kontakt + polityka prywatności.
+**Biblioteka sekcji** – w panelu → **Sekcje strony** klient włącza i wyłącza sekcje, zmienia ich kolejność, nazwę w menu, tytuł, opis, przycisk i zdjęcie:
+
+| Rodzaj | Co pokazuje | Skąd treść |
+|---|---|---|
+| `hero` | duży nagłówek, przycisk, opcjonalnie zdjęcie obok | sama sekcja |
+| `uslugi` | kafelki z ikonami | Usługi |
+| `o_nas` | tekst + zdjęcie | sama sekcja |
+| `realizacje` | galeria z powiększeniem | Realizacje / galeria |
+| `opinie` | opinie z gwiazdkami | Opinie klientów |
+| `zespol` | zdjęcia i role osób | Zespół |
+| `cennik` | pakiety, wyróżniony pakiet | Cennik |
+| `cta` | pas w kolorze marki (albo na zdjęciu) z przyciskiem | sama sekcja |
+| `faq` | rozwijane pytania | FAQ |
+| `kontakt` | dane, godziny, social media, formularz | Dane firmy |
+| `mapa` | adres, godziny, mapa Google po kliknięciu | Dane firmy |
+
+Menu w nagłówku (także ☰ na telefonie) buduje się samo z widocznych sekcji, które mają „Nazwę w menu”. Sekcja z pustą listą (np. brak opinii) się nie pokazuje. Plus polityka prywatności.
 
 ---
 
@@ -19,14 +35,15 @@ Sekcje w przykładzie: nagłówek, usługi, cennik, FAQ, kontakt + polityka pryw
 1. Skopiuj folder (bez `node_modules`, `dist`, `data/*.db`) albo utwórz repozytorium z tego wzoru na GitHubie (**Use this template**).
 2. `package.json` → `name`; `astro.config.mjs` → `SITE_URL`.
 3. Wygląd: tokeny w `src/styles/global.css` (`@theme`), uzupełnij `claude-skills/marka-klienta/SKILL.md`.
-4. Treści startowe i pola panelu: `seed/seed.json` (kolekcje i przykładowe wpisy).
-5. Sekcje strony: `src/components/*.astro`, zapytania w `src/lib/content.ts`.
-6. Nowa kolekcja? Dopisz ją w trzech miejscach:
+4. Wybór sekcji: w `seed/seed.json` → `content.sekcje` zostaw sekcje potrzebne w projekcie (pozostałe możesz też tylko ukryć: `"widoczna": false`). Nieużywane kolekcje list (np. `zespol`) usuń z `collections` i `content`, żeby nie zaśmiecały panelu.
+5. Treści startowe i pola panelu: `seed/seed.json`. Wygląd sekcji: `src/components/sekcje/*.astro`, zapytania w `src/lib/content.ts`.
+6. Nowy rodzaj sekcji? Komponent w `src/components/sekcje/`, wpis w `KOMPONENTY` (`src/pages/index.astro`), w `TYPY_SEKCJI` (`src/lib/content.ts`) i w opcjach pola `typ` kolekcji `sekcje` (`seed/seed.json`).
+7. Nowa kolekcja? Dopisz ją w trzech miejscach:
    - `seed/seed.json` (pola) – albo w panelu → **Typy treści**,
    - `src/lib/content.ts` (zapytanie),
    - `astro.config.mjs` → `cached.tags` (żeby publikacja czyściła cache),
    - opcjonalnie `plugins/podglad/src/admin.tsx` → `SECTION` (do której sekcji przewija mini-podgląd).
-7. Edycja na stronie: na elemencie z samym tekstem dodaj `{...ed(wpis.edit, 'pole')}`, na całej karcie `{...ed(wpis.edit)}`.
+8. Edycja na stronie: na elemencie z samym tekstem dodaj `{...ed(wpis.edit, 'pole')}`, na całej karcie `{...ed(wpis.edit)}`.
 
 ## Praca lokalnie
 
@@ -40,6 +57,7 @@ npm run dev
 - Panel: http://localhost:4321/_emdash/admin
 
 Linki logowania z e-maila lokalnie nie są wysyłane – pojawiają się w terminalu.
+Zmiany w `seed/seed.json` wchodzą tylko do świeżej bazy: lokalnie usuń `data/emdash.db*` i uruchom ponownie.
 Skille dla Claude: `npm run skills:install`.
 
 ## Wdrożenie na VPS OVH (jednorazowo)

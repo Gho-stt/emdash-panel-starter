@@ -20,11 +20,15 @@ const DEVICES: Device[] = [
  * W nowym projekcie dopisz tu swoje kolekcje (klucz = slug kolekcji, wartość = id elementu <section>).
  */
 const SECTION: Record<string, string> = {
-  strona: 'top',
+  sekcje: 'top', // wpis sekcji podświetla się sam (adnotacja na <section>), to tylko punkt startowy
   uslugi: 'uslugi',
   pakiety: 'cennik',
+  realizacje: 'realizacje',
+  opinie: 'opinie',
+  zespol: 'zespol',
   faq: 'faq',
   dane_firmy: 'kontakt',
+  seo: 'top',
 };
 
 function setDraftMode(on: boolean) {

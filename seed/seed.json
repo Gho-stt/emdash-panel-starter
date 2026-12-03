@@ -4,7 +4,7 @@
   "defaultLocale": "pl",
   "meta": {
     "name": "Wzór: strona z panelem",
-    "description": "Onepage z edytowalnymi sekcjami: nagłówek, usługi, cennik, FAQ, kontakt",
+    "description": "Onepage z biblioteką sekcji (włącz/wyłącz, kolejność): nagłówek, usługi, o nas, realizacje, opinie, zespół, cennik, CTA, FAQ, kontakt, mapa",
     "author": "kacper.dev"
   },
   "settings": {
@@ -19,127 +19,134 @@
         "drafts",
         "revisions"
       ],
-      "group": "Strona główna",
       "editLocking": true,
-      "slug": "strona",
-      "label": "Teksty sekcji",
-      "labelSingular": "Teksty sekcji",
-      "icon": "house",
+      "group": "Strona główna",
+      "slug": "sekcje",
+      "label": "Sekcje strony",
+      "labelSingular": "Sekcja",
+      "icon": "rows",
       "sortOrder": 1,
       "titleField": "nazwa",
+      "description": "Każda sekcja strony głównej: czy jest widoczna, w jakiej kolejności, jej nagłówek, opis, przycisk i zdjęcie.",
       "admin": {
-        "quickCreate": false
+        "quickCreate": false,
+        "listColumns": [
+          "widoczna",
+          "kolejnosc"
+        ]
       },
-      "description": "Nagłówki i opisy sekcji strony głównej oraz opis w Google.",
       "fields": [
         {
           "slug": "nazwa",
-          "label": "Nazwa (widoczna tylko w panelu)",
+          "label": "Nazwa sekcji (widoczna tylko w panelu)",
           "type": "string",
+          "validation": {
+            "maxLength": 40
+          },
           "required": true
         },
         {
-          "slug": "hero_nadtytul",
-          "label": "Nagłówek: mały napis nad tytułem",
+          "slug": "typ",
+          "label": "Rodzaj sekcji (nie zmieniaj – ustawia go twórca strony)",
+          "type": "select",
+          "required": true,
+          "defaultValue": "o_nas",
+          "validation": {
+            "options": [
+              "hero",
+              "uslugi",
+              "o_nas",
+              "realizacje",
+              "opinie",
+              "zespol",
+              "cennik",
+              "cta",
+              "faq",
+              "kontakt",
+              "mapa"
+            ]
+          }
+        },
+        {
+          "slug": "widoczna",
+          "label": "Pokaż tę sekcję na stronie",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        },
+        {
+          "slug": "menu",
+          "label": "Nazwa w menu (zostaw puste, żeby nie pokazywać w menu)",
+          "type": "string",
+          "validation": {
+            "maxLength": 20
+          }
+        },
+        {
+          "slug": "nadtytul",
+          "label": "Mały napis nad tytułem",
           "type": "string",
           "validation": {
             "maxLength": 60
           }
         },
         {
-          "slug": "hero_tytul",
-          "label": "Nagłówek: główny tytuł",
+          "slug": "tytul",
+          "label": "Tytuł sekcji",
           "type": "text",
-          "required": true,
           "validation": {
-            "maxLength": 90
+            "maxLength": 120
+          },
+          "options": {
+            "rows": 2
+          },
+          "required": true
+        },
+        {
+          "slug": "opis",
+          "label": "Opis pod tytułem",
+          "type": "text",
+          "validation": {
+            "maxLength": 1500
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
-          "slug": "hero_opis",
-          "label": "Nagłówek: opis pod tytułem",
-          "type": "text",
-          "validation": {
-            "maxLength": 280
-          }
-        },
-        {
-          "slug": "hero_przycisk",
-          "label": "Nagłówek: tekst przycisku",
+          "slug": "przycisk",
+          "label": "Tekst przycisku (puste = bez przycisku)",
           "type": "string",
-          "required": true,
           "validation": {
             "maxLength": 30
           }
         },
         {
-          "slug": "uslugi_tytul",
-          "label": "Usługi: tytuł sekcji",
-          "type": "text",
-          "required": true,
-          "validation": {
-            "maxLength": 90
-          }
-        },
-        {
-          "slug": "cennik_tytul",
-          "label": "Cennik: tytuł sekcji",
+          "slug": "przycisk_link",
+          "label": "Dokąd prowadzi przycisk (np. #kontakt, tel:+48600000000, https://…)",
           "type": "string",
-          "required": true,
           "validation": {
-            "maxLength": 80
+            "maxLength": 300
           }
         },
         {
-          "slug": "cennik_opis",
-          "label": "Cennik: opis pod tytułem",
-          "type": "text",
+          "slug": "zdjecie",
+          "label": "Zdjęcie (używane w sekcjach: nagłówek, o nas, wezwanie do działania)",
+          "type": "image",
           "validation": {
-            "maxLength": 240
-          }
-        },
-        {
-          "slug": "faq_tytul",
-          "label": "FAQ: tytuł sekcji",
-          "type": "string",
-          "required": true,
-          "validation": {
-            "maxLength": 60
-          }
-        },
-        {
-          "slug": "kontakt_tytul",
-          "label": "Kontakt: tytuł sekcji",
-          "type": "text",
-          "required": true,
-          "validation": {
-            "maxLength": 80
-          }
-        },
-        {
-          "slug": "kontakt_opis",
-          "label": "Kontakt: opis",
-          "type": "text",
-          "validation": {
-            "maxLength": 200
-          }
-        },
-        {
-          "slug": "seo_tytul",
-          "label": "Google: tytuł w wynikach (do 60 znaków)",
-          "type": "string",
-          "required": true,
-          "validation": {
-            "maxLength": 65
-          }
-        },
-        {
-          "slug": "seo_opis",
-          "label": "Google: opis w wynikach (120–160 znaków)",
-          "type": "text",
-          "required": true,
-          "validation": {
-            "maxLength": 170
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif"
+            ]
           }
         }
       ]
@@ -180,6 +187,9 @@
           "required": true,
           "validation": {
             "maxLength": 160
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -201,7 +211,7 @@
         },
         {
           "slug": "kolejnosc",
-          "label": "Kolejność (mniejsza = wyżej)",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
           "type": "integer",
           "indexed": true,
           "required": true,
@@ -262,6 +272,9 @@
           "type": "text",
           "validation": {
             "maxLength": 400
+          },
+          "options": {
+            "rows": 5
           }
         },
         {
@@ -272,7 +285,216 @@
         },
         {
           "slug": "kolejnosc",
-          "label": "Kolejność (mniejsza = wyżej)",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "editLocking": true,
+      "group": "Strona główna",
+      "slug": "realizacje",
+      "label": "Realizacje / galeria",
+      "labelSingular": "Realizacja",
+      "icon": "images",
+      "sortOrder": 4,
+      "titleField": "tytul",
+      "admin": {
+        "listColumns": [
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "zdjecie",
+          "label": "Zdjęcie",
+          "type": "image",
+          "required": true,
+          "validation": {
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif"
+            ]
+          }
+        },
+        {
+          "slug": "tytul",
+          "label": "Podpis zdjęcia",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          },
+          "required": true
+        },
+        {
+          "slug": "opis",
+          "label": "Krótki opis (opcjonalnie)",
+          "type": "text",
+          "validation": {
+            "maxLength": 200
+          },
+          "options": {
+            "rows": 2
+          }
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "editLocking": true,
+      "group": "Strona główna",
+      "slug": "opinie",
+      "label": "Opinie klientów",
+      "labelSingular": "Opinia",
+      "icon": "chat-circle-text",
+      "sortOrder": 5,
+      "titleField": "autor",
+      "admin": {
+        "listColumns": [
+          "ocena",
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "autor",
+          "label": "Imię lub nazwa klienta",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          },
+          "required": true
+        },
+        {
+          "slug": "podpis",
+          "label": "Dopisek, np. miasto lub firma (opcjonalnie)",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "tresc",
+          "label": "Treść opinii",
+          "type": "text",
+          "validation": {
+            "maxLength": 500
+          },
+          "options": {
+            "rows": 4
+          },
+          "required": true
+        },
+        {
+          "slug": "ocena",
+          "label": "Liczba gwiazdek",
+          "type": "select",
+          "defaultValue": "5",
+          "validation": {
+            "options": [
+              "5",
+              "4",
+              "3"
+            ]
+          }
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "editLocking": true,
+      "group": "Strona główna",
+      "slug": "zespol",
+      "label": "Zespół",
+      "labelSingular": "Osoba",
+      "icon": "users",
+      "sortOrder": 6,
+      "titleField": "imie",
+      "admin": {
+        "listColumns": [
+          "rola",
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "zdjecie",
+          "label": "Zdjęcie (najlepiej kwadratowe)",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif"
+            ]
+          }
+        },
+        {
+          "slug": "imie",
+          "label": "Imię i nazwisko",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          },
+          "required": true
+        },
+        {
+          "slug": "rola",
+          "label": "Stanowisko / rola",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "opis",
+          "label": "Krótko o osobie (opcjonalnie)",
+          "type": "text",
+          "validation": {
+            "maxLength": 240
+          },
+          "options": {
+            "rows": 3
+          }
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
           "type": "integer",
           "indexed": true,
           "required": true,
@@ -292,7 +514,7 @@
       "label": "FAQ",
       "labelSingular": "Pytanie",
       "icon": "question",
-      "sortOrder": 4,
+      "sortOrder": 7,
       "titleField": "pytanie",
       "admin": {
         "listColumns": [
@@ -316,11 +538,14 @@
           "required": true,
           "validation": {
             "maxLength": 600
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
           "slug": "kolejnosc",
-          "label": "Kolejność (mniejsza = wyżej)",
+          "label": "Kolejność (mniejsza liczba = wyżej)",
           "type": "integer",
           "indexed": true,
           "required": true,
@@ -340,7 +565,7 @@
       "label": "Dane firmy",
       "labelSingular": "Dane firmy",
       "icon": "buildings",
-      "sortOrder": 5,
+      "sortOrder": 10,
       "titleField": "nazwa",
       "admin": {
         "quickCreate": false
@@ -357,7 +582,7 @@
         },
         {
           "slug": "logo",
-          "label": "Logo (PNG/SVG/WebP)",
+          "label": "Logo (PNG, SVG lub WebP – najlepiej poziome)",
           "type": "image",
           "validation": {
             "allowedMimeTypes": [
@@ -366,6 +591,12 @@
               "image/webp"
             ]
           }
+        },
+        {
+          "slug": "nazwa_przy_logo",
+          "label": "Pokaż nazwę firmy obok logo",
+          "type": "boolean",
+          "defaultValue": true
         },
         {
           "slug": "email",
@@ -398,29 +629,242 @@
           "slug": "pelna_nazwa",
           "label": "Pełna nazwa firmy (RODO, polityka prywatności)",
           "type": "string"
+        },
+        {
+          "slug": "godziny",
+          "label": "Godziny otwarcia (każdy dzień w nowej linii, np. Pn–Pt: 9–17)",
+          "type": "text",
+          "validation": {
+            "maxLength": 300
+          },
+          "options": {
+            "rows": 4
+          }
+        },
+        {
+          "slug": "facebook",
+          "label": "Facebook – link do profilu",
+          "type": "url"
+        },
+        {
+          "slug": "instagram",
+          "label": "Instagram – link do profilu",
+          "type": "url"
+        },
+        {
+          "slug": "linkedin",
+          "label": "LinkedIn – link do profilu",
+          "type": "url"
+        },
+        {
+          "slug": "youtube",
+          "label": "YouTube – link do kanału",
+          "type": "url"
+        },
+        {
+          "slug": "tiktok",
+          "label": "TikTok – link do profilu",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "editLocking": true,
+      "group": "Ustawienia",
+      "slug": "seo",
+      "label": "Google i udostępnianie",
+      "labelSingular": "Google i udostępnianie",
+      "icon": "magnifying-glass",
+      "sortOrder": 11,
+      "titleField": "tytul",
+      "description": "Jak strona wygląda w wynikach Google i po wklejeniu linku na Facebooku czy w komunikatorze.",
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "tytul",
+          "label": "Tytuł w Google (do 60 znaków)",
+          "type": "string",
+          "validation": {
+            "maxLength": 65
+          },
+          "required": true
+        },
+        {
+          "slug": "opis",
+          "label": "Opis w Google (120–160 znaków)",
+          "type": "text",
+          "validation": {
+            "maxLength": 170
+          },
+          "options": {
+            "rows": 3
+          },
+          "required": true
+        },
+        {
+          "slug": "obraz",
+          "label": "Obrazek przy udostępnianiu linku (1200×630 px)",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif"
+            ]
+          }
         }
       ]
     }
   ],
   "content": {
-    "strona": [
+    "sekcje": [
       {
-        "id": "strona-glowna",
+        "id": "hero",
         "status": "published",
         "data": {
-          "nazwa": "Strona główna",
-          "hero_nadtytul": "Firma Przykład · Warszawa",
-          "hero_tytul": "Tytuł, który mówi, co robisz i dla kogo.",
-          "hero_opis": "Jedno, dwa zdania o tym, co klient zyskuje. Ten tekst zmienisz w panelu albo klikając go na stronie w trybie edycji.",
-          "hero_przycisk": "Zapytaj o wycenę",
-          "uslugi_tytul": "W czym możemy pomóc",
-          "cennik_tytul": "Cennik",
-          "cennik_opis": "Ceny orientacyjne. Dokładną wycenę przygotujemy po krótkiej rozmowie.",
-          "faq_tytul": "Częste pytania",
-          "kontakt_tytul": "Napisz do nas",
-          "kontakt_opis": "Odpowiadamy w ciągu jednego dnia roboczego.",
-          "seo_tytul": "Firma Przykład – krótki opis usług",
-          "seo_opis": "Opis strony w wynikach Google: czym zajmuje się firma, gdzie działa i dlaczego warto się odezwać."
+          "typ": "hero",
+          "widoczna": true,
+          "kolejnosc": 10,
+          "nazwa": "Nagłówek (góra strony)",
+          "nadtytul": "Firma Przykład · Warszawa",
+          "tytul": "Tytuł, który mówi, co robisz i dla kogo.",
+          "opis": "Jedno, dwa zdania o tym, co klient zyskuje. Ten tekst zmienisz w panelu albo klikając go na stronie w trybie edycji.",
+          "przycisk": "Zapytaj o wycenę",
+          "przycisk_link": "#kontakt"
+        }
+      },
+      {
+        "id": "uslugi",
+        "status": "published",
+        "data": {
+          "typ": "uslugi",
+          "widoczna": true,
+          "kolejnosc": 20,
+          "nazwa": "Usługi",
+          "menu": "Usługi",
+          "tytul": "W czym możemy pomóc"
+        }
+      },
+      {
+        "id": "o_nas",
+        "status": "published",
+        "data": {
+          "typ": "o_nas",
+          "widoczna": true,
+          "kolejnosc": 30,
+          "nazwa": "O nas",
+          "menu": "O nas",
+          "nadtytul": "O nas",
+          "tytul": "Kim jesteśmy i jak pracujemy",
+          "opis": "Kilka zdań o firmie: od kiedy działacie, co was wyróżnia i dlaczego klienci do was wracają.\n\nDrugi akapit – np. o podejściu do pracy albo doświadczeniu."
+        }
+      },
+      {
+        "id": "realizacje",
+        "status": "published",
+        "data": {
+          "typ": "realizacje",
+          "widoczna": true,
+          "kolejnosc": 40,
+          "nazwa": "Realizacje",
+          "menu": "Realizacje",
+          "tytul": "Nasze realizacje",
+          "opis": "Wybrane projekty. Zdjęcia dodasz w panelu w „Realizacje / galeria”."
+        }
+      },
+      {
+        "id": "opinie",
+        "status": "published",
+        "data": {
+          "typ": "opinie",
+          "widoczna": true,
+          "kolejnosc": 50,
+          "nazwa": "Opinie",
+          "menu": "Opinie",
+          "tytul": "Co mówią klienci"
+        }
+      },
+      {
+        "id": "zespol",
+        "status": "published",
+        "data": {
+          "typ": "zespol",
+          "widoczna": false,
+          "kolejnosc": 60,
+          "nazwa": "Zespół",
+          "menu": "Zespół",
+          "tytul": "Poznaj nasz zespół"
+        }
+      },
+      {
+        "id": "cennik",
+        "status": "published",
+        "data": {
+          "typ": "cennik",
+          "widoczna": true,
+          "kolejnosc": 70,
+          "nazwa": "Cennik",
+          "menu": "Cennik",
+          "tytul": "Cennik",
+          "opis": "Ceny orientacyjne. Dokładną wycenę przygotujemy po krótkiej rozmowie."
+        }
+      },
+      {
+        "id": "cta",
+        "status": "published",
+        "data": {
+          "typ": "cta",
+          "widoczna": true,
+          "kolejnosc": 80,
+          "nazwa": "Wezwanie do działania",
+          "tytul": "Masz pytania? Zadzwoń albo napisz.",
+          "opis": "Bezpłatna wycena w 24 godziny.",
+          "przycisk": "Napisz do nas",
+          "przycisk_link": "#kontakt"
+        }
+      },
+      {
+        "id": "faq",
+        "status": "published",
+        "data": {
+          "typ": "faq",
+          "widoczna": true,
+          "kolejnosc": 90,
+          "nazwa": "Częste pytania",
+          "menu": "FAQ",
+          "tytul": "Częste pytania"
+        }
+      },
+      {
+        "id": "kontakt",
+        "status": "published",
+        "data": {
+          "typ": "kontakt",
+          "widoczna": true,
+          "kolejnosc": 100,
+          "nazwa": "Kontakt",
+          "menu": "Kontakt",
+          "tytul": "Napisz do nas",
+          "opis": "Odpowiadamy w ciągu jednego dnia roboczego."
+        }
+      },
+      {
+        "id": "mapa",
+        "status": "published",
+        "data": {
+          "typ": "mapa",
+          "widoczna": false,
+          "kolejnosc": 110,
+          "nazwa": "Mapa i godziny otwarcia",
+          "tytul": "Jak do nas trafić"
         }
       }
     ],
@@ -453,6 +897,52 @@
           "opis": "Krótki opis korzyści dla klienta w jednym, dwóch zdaniach.",
           "ikona": "tarcza",
           "kolejnosc": 30
+        }
+      }
+    ],
+    "opinie": [
+      {
+        "id": "opinia-1",
+        "status": "published",
+        "data": {
+          "autor": "Anna K.",
+          "podpis": "Warszawa",
+          "tresc": "Przykładowa opinia klienta. Zmienisz ją w panelu w „Opinie klientów”.",
+          "ocena": "5",
+          "kolejnosc": 10
+        }
+      },
+      {
+        "id": "opinia-2",
+        "status": "published",
+        "data": {
+          "autor": "Firma Przykład 2",
+          "podpis": "klient od 2024",
+          "tresc": "Druga przykładowa opinia – krótko, konkretnie, z korzyścią.",
+          "ocena": "5",
+          "kolejnosc": 20
+        }
+      },
+      {
+        "id": "opinia-3",
+        "status": "published",
+        "data": {
+          "autor": "Tomasz W.",
+          "tresc": "Trzecia opinia. Najlepiej działają prawdziwe, podpisane imieniem opinie.",
+          "ocena": "5",
+          "kolejnosc": 30
+        }
+      }
+    ],
+    "zespol": [
+      {
+        "id": "osoba-1",
+        "status": "published",
+        "data": {
+          "imie": "Jan Kowalski",
+          "rola": "Właściciel",
+          "opis": "Krótko o osobie.",
+          "kolejnosc": 10
         }
       }
     ],
@@ -533,7 +1023,19 @@
           "telefon": "+48 000 000 000",
           "adres": "ul. Przykładowa 1, 00-001 Warszawa",
           "nip": "0000000000",
-          "pelna_nazwa": "Firma Przykład Jan Kowalski"
+          "pelna_nazwa": "Firma Przykład Jan Kowalski",
+          "nazwa_przy_logo": true,
+          "godziny": "Pn–Pt: 9:00–17:00\nSob: 10:00–14:00"
+        }
+      }
+    ],
+    "seo": [
+      {
+        "id": "seo",
+        "status": "published",
+        "data": {
+          "tytul": "Firma Przykład – krótki opis usług",
+          "opis": "Opis strony w wynikach Google: czym zajmuje się firma, gdzie działa i dlaczego warto się odezwać."
         }
       }
     ]
