@@ -1,0 +1,46 @@
+---
+// Galeria realizacji: siatka zdjęć, kliknięcie otwiera powiększenie (<dialog>, bez bibliotek).
+import { Image } from 'emdash/ui';
+import { ed, imageUrl, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
+---
+<section id={s.anchor} class="border-t border-line" {...ed(s.edit)}>
+  <div class="section">
+    <Naglowek s={s} />
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" data-galeria>
+      {content.realizacje.map((r) => (
+        <li {...ed(r.edit)}>
+          <a href={imageUrl(r.zdjecie)} class="group block text-ink no-underline" data-full={imageUrl(r.zdjecie)} data-caption={r.tytul}>
+            <Image image={r.zdjecie} alt={r.zdjecie?.alt || r.tytul} class="aspect-[4/3] w-full rounded-xl object-cover transition group-hover:opacity-90" sizes="(min-width: 768px) 33vw, 50vw" />
+            <span class="mt-2 block font-semibold" {...ed(r.edit, 'tytul')}>{r.tytul}</span>
+            {r.opis && <span class="block text-sm text-muted" {...ed(r.edit, 'opis')}>{r.opis}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <dialog class="m-auto max-h-[90dvh] max-w-[min(92vw,72rem)] bg-transparent p-0 backdrop:bg-black/80" data-lightbox>
+    <form method="dialog"><button class="absolute top-2 right-2 grid size-10 cursor-pointer place-items-center rounded-full bg-black/60 text-2xl text-white" aria-label="Zamknij">×</button></form>
+    <img alt="" class="max-h-[85dvh] w-auto rounded-lg" />
+    <p class="mt-2 text-center text-white"></p>
+  </dialog>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((lista) => {
+    const dlg = lista.parentElement!.parentElement!.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    lista.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-full]');
+      // W trybie edycji na stronie kliknięcie służy do edycji, nie do powiększenia
+      if (!a || document.querySelector('[contenteditable="true"]')) return;
+      e.preventDefault();
+      dlg.querySelector('img')!.src = a.dataset.full!;
+      dlg.querySelector('img')!.alt = a.dataset.caption ?? '';
+      dlg.querySelector('p')!.textContent = a.dataset.caption ?? '';
+      dlg.showModal();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+</script>

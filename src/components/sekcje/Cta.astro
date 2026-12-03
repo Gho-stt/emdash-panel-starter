@@ -1,0 +1,21 @@
+---
+// Wezwanie do działania: wyraźny pas w kolorze marki. Ze zdjęciem – zdjęcie jako przyciemnione tło.
+import { Image } from 'emdash/ui';
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Przycisk from './Przycisk.astro';
+interface Props { s: Sekcja; content: Content }
+const { s } = Astro.props;
+---
+<section id={s.anchor} class="relative isolate overflow-hidden bg-accent text-accent-ink" {...ed(s.edit)}>
+  {s.zdjecie && (
+    <div class="absolute inset-0 -z-10" {...ed(s.edit, 'zdjecie')}>
+      <Image image={s.zdjecie} alt="" class="size-full object-cover" sizes="100vw" />
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+  )}
+  <div class="section py-16 text-center md:py-20">
+    <h2 class="mx-auto mb-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-balance md:text-4xl" {...ed(s.edit, 'tytul')}>{s.tytul}</h2>
+    {s.opis && <p class="mx-auto mb-8 max-w-2xl whitespace-pre-line text-lg opacity-90" {...ed(s.edit, 'opis')}>{s.opis}</p>}
+    <Przycisk s={s} class="bg-accent-ink! text-accent!" />
+  </div>
+</section>

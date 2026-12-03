@@ -1,0 +1,13 @@
+---
+// Przycisk sekcji z panelu (tekst + link). Bez tekstu nic się nie pokazuje.
+import { ed, linkPrzycisku, type Sekcja } from '../../lib/content';
+interface Props { s: Sekcja; class?: string }
+const { s, class: cls } = Astro.props;
+const href = linkPrzycisku(s.przycisk_link);
+const external = /^https?:\/\//.test(href);
+---
+{s.przycisk && (
+  <a href={href} class:list={['btn', cls]} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+    <span {...ed(s.edit, 'przycisk')}>{s.przycisk}</span>
+  </a>
+)}

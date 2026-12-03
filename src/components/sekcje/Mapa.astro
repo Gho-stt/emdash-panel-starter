@@ -1,0 +1,35 @@
+---
+// Mapa Google ładowana dopiero po kliknięciu – bez ciasteczek Google, dopóki odwiedzający nie zechce mapy (RODO).
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
+const { firma } = content;
+const q = encodeURIComponent(String(firma.adres ?? ''));
+---
+<section id={s.anchor} class="border-t border-line" {...ed(s.edit)}>
+  <div class="section grid gap-10 md:grid-cols-[1fr_2fr]">
+    <div>
+      <Naglowek s={s} class="mb-8!" />
+      <dl class="space-y-4">
+        <div><dt class="text-sm text-muted">Adres</dt><dd class="text-lg font-semibold" {...ed(firma.edit, 'adres')}>{firma.adres}</dd></div>
+        {firma.godziny && <div><dt class="text-sm text-muted">Godziny otwarcia</dt><dd class="whitespace-pre-line font-semibold" {...ed(firma.edit, 'godziny')}>{firma.godziny}</dd></div>}
+      </dl>
+      <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener" class="mt-6 inline-block">Wyznacz trasę ↗</a>
+    </div>
+    <div class="grid min-h-80 place-items-center overflow-hidden rounded-xl border border-line bg-surface" data-mapa={`https://www.google.com/maps?q=${q}&output=embed`}>
+      <div class="flex flex-col items-center gap-3 px-6 text-center">
+        <button type="button" class="btn cursor-pointer">Pokaż mapę</button>
+        <p class="max-w-xs text-xs text-muted">Mapa ładuje się z Google Maps dopiero po kliknięciu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      box.innerHTML = `<iframe src="${box.dataset.mapa}" title="Mapa dojazdu" class="size-full min-h-80 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    });
+  });
+</script>

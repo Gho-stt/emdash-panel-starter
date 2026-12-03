@@ -4,9 +4,12 @@ import type { Content } from '../lib/content';
 
 interface Props { content: Content; title?: string; description?: string; noindex?: boolean }
 const { content, noindex = false } = Astro.props;
-const title = Astro.props.title ?? content.t.seo_tytul ?? content.firma.nazwa;
-const description = Astro.props.description ?? content.t.seo_opis ?? '';
+const title = Astro.props.title ?? content.seo.tytul ?? content.firma.nazwa;
+const description = Astro.props.description ?? content.seo.opis ?? '';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+// Obrazek przy udostępnianiu linku: z „Google i udostępnianie”, a bez niego logo
+const ogImage = content.seo.obrazUrl ?? content.logoUrl;
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).href : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -15,6 +18,9 @@ const jsonLd = {
   telephone: content.firma.telefon,
   address: content.firma.adres,
   url: Astro.site?.href,
+  logo: content.logoUrl ? new URL(content.logoUrl, Astro.site ?? Astro.url).href : undefined,
+  openingHours: content.firma.godziny ? String(content.firma.godziny).split('\n').map((l: string) => l.trim()).filter(Boolean) : undefined,
+  sameAs: content.social.length ? content.social.map((s) => s.href) : undefined,
 };
 ---
 <!doctype html>
@@ -31,6 +37,9 @@ const jsonLd = {
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

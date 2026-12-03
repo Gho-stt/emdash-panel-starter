@@ -1,0 +1,11 @@
+---
+// Wspólny nagłówek sekcji: mały napis, tytuł (h2) i opis – wszystkie edytowalne na stronie.
+import { ed, type Sekcja } from '../../lib/content';
+interface Props { s: Sekcja; center?: boolean; class?: string }
+const { s, center = false, class: cls } = Astro.props;
+---
+<div class:list={['mb-10', center && 'mx-auto text-center', cls]}>
+  {s.nadtytul && <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent" {...ed(s.edit, 'nadtytul')}>{s.nadtytul}</p>}
+  <h2 class="section-title mb-0 text-balance" {...ed(s.edit, 'tytul')}>{s.tytul}</h2>
+  {s.opis && <p class:list={['mt-4 max-w-2xl whitespace-pre-line text-muted', center && 'mx-auto']} {...ed(s.edit, 'opis')}>{s.opis}</p>}
+</div>

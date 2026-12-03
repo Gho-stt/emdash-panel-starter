@@ -1,19 +1,23 @@
 ---
-import { ed, type Content } from '../lib/content';
-interface Props { content: Content }
-const { t, tEdit, firma } = Astro.props.content;
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+import Social from '../Social.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
+const { firma } = content;
 const tel = String(firma.telefon ?? '').replace(/[^+0-9]/g, '');
 ---
-<section id="kontakt" class="border-t border-line bg-surface">
+<section id={s.anchor} class="border-t border-line bg-surface" {...ed(s.edit)}>
   <div class="section grid gap-12 md:grid-cols-2">
     <div>
-      <h2 class="section-title mb-4" {...ed(tEdit, 'kontakt_tytul')}>{t.kontakt_tytul}</h2>
-      {t.kontakt_opis && <p class="mb-8 text-muted" {...ed(tEdit, 'kontakt_opis')}>{t.kontakt_opis}</p>}
+      <Naglowek s={s} class="mb-8!" />
       <dl class="space-y-3">
         <div><dt class="text-sm text-muted">E-mail</dt><dd><a href={`mailto:${firma.email}`} class="text-lg font-semibold" {...ed(firma.edit, 'email')}>{firma.email}</a></dd></div>
         {firma.telefon && <div><dt class="text-sm text-muted">Telefon</dt><dd><a href={`tel:${tel}`} class="text-lg font-semibold" {...ed(firma.edit, 'telefon')}>{firma.telefon}</a></dd></div>}
         {firma.adres && <div><dt class="text-sm text-muted">Adres</dt><dd class="text-lg font-semibold" {...ed(firma.edit, 'adres')}>{firma.adres}</dd></div>}
+        {firma.godziny && <div><dt class="text-sm text-muted">Godziny otwarcia</dt><dd class="whitespace-pre-line font-semibold" {...ed(firma.edit, 'godziny')}>{firma.godziny}</dd></div>}
       </dl>
+      <Social items={content.social} class="mt-8" />
     </div>
 
     <form action="/api/kontakt" method="post" class="space-y-4 rounded-xl border border-line bg-bg p-6" data-form novalidate>

@@ -1,0 +1,24 @@
+---
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
+---
+<section id={s.anchor} class="border-t border-line" {...ed(s.edit)}>
+  <div class="section">
+    <Naglowek s={s} />
+    <ul class="grid gap-5 md:grid-cols-3">
+      {content.opinie.map((o) => {
+        const gwiazdki = Math.min(5, Math.max(0, Number(o.ocena) || 5));
+        return (
+          <li class="flex flex-col rounded-xl border border-line bg-surface p-6" {...ed(o.edit)}>
+            <p class="mb-4 text-accent" aria-label={`Ocena: ${gwiazdki} na 5`}>{'★'.repeat(gwiazdki)}<span class="text-line">{'★'.repeat(5 - gwiazdki)}</span></p>
+            <blockquote class="mb-6 grow whitespace-pre-line text-ink" {...ed(o.edit, 'tresc')}>„{o.tresc}”</blockquote>
+            <p class="font-semibold" {...ed(o.edit, 'autor')}>{o.autor}</p>
+            {o.podpis && <p class="text-sm text-muted" {...ed(o.edit, 'podpis')}>{o.podpis}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

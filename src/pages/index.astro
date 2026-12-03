@@ -1,19 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Uslugi from '../components/Uslugi.astro';
-import Cennik from '../components/Cennik.astro';
-import Faq from '../components/Faq.astro';
-import Kontakt from '../components/Kontakt.astro';
 import Footer from '../components/Footer.astro';
-import { getContent } from '../lib/content';
+import Hero from '../components/sekcje/Hero.astro';
+import Uslugi from '../components/sekcje/Uslugi.astro';
+import ONas from '../components/sekcje/ONas.astro';
+import Realizacje from '../components/sekcje/Realizacje.astro';
+import Opinie from '../components/sekcje/Opinie.astro';
+import Zespol from '../components/sekcje/Zespol.astro';
+import Cennik from '../components/sekcje/Cennik.astro';
+import Cta from '../components/sekcje/Cta.astro';
+import Faq from '../components/sekcje/Faq.astro';
+import Kontakt from '../components/sekcje/Kontakt.astro';
+import Mapa from '../components/sekcje/Mapa.astro';
+import { getContent, type TypSekcji } from '../lib/content';
+
+// Rodzaj sekcji (pole „typ” w panelu) → komponent. Nowy rodzaj: komponent w components/sekcje,
+// wpis tutaj, w TYPY_SEKCJI (lib/content.ts) i w opcjach pola „typ” w seed.json.
+const KOMPONENTY: Record<TypSekcji, any> = {
+  hero: Hero, uslugi: Uslugi, o_nas: ONas, realizacje: Realizacje, opinie: Opinie, zespol: Zespol,
+  cennik: Cennik, cta: Cta, faq: Faq, kontakt: Kontakt, mapa: Mapa,
+};
 
 const content = await getContent();
 // Tagi cache: EmDash czyści tę stronę z cache po publikacji zmian w użytych wpisach
 if (Astro.cache?.enabled) for (const hint of content.cacheHints) Astro.cache.set(hint as any);
 // Przed pierwszą konfiguracją panelu baza nie zwraca treści – pokaż ekran zastępczy zamiast pustej strony
-const ready = Boolean(content.t.hero_tytul);
+const ready = content.sekcje.length > 0;
 if (!ready && Astro.cache?.enabled) Astro.cache.set(false);
 ---
 {!ready ? (
@@ -27,11 +40,10 @@ if (!ready && Astro.cache?.enabled) Astro.cache.set(false);
 <Layout content={content}>
   <Header content={content} />
   <main id="main">
-    <Hero content={content} />
-    <Uslugi content={content} />
-    <Cennik content={content} />
-    <Faq content={content} />
-    <Kontakt content={content} />
+    {content.sekcje.map((s) => {
+      const Sekcja = KOMPONENTY[s.typ];
+      return <Sekcja s={s} content={content} />;
+    })}
   </main>
   <Footer content={content} />
 </Layout>

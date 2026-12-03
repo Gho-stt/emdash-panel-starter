@@ -17,6 +17,7 @@ const f = content.firma;
     <section><h2>Odbiorcy</h2><ul><li>OVH Sp. z o.o. – hosting strony i poczty (serwery w UE).</li></ul></section>
     <section><h2>Okres i prawa</h2><p>Dane przechowujemy do 12 miesięcy od ostatniego kontaktu. Masz prawo dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia danych, sprzeciwu, cofnięcia zgody i skargi do Prezesa UODO.</p></section>
     <section><h2>Cookies</h2><p>Strona nie używa plików cookies śledzących ani analityki. Pliki cookies panelu administracyjnego dotyczą wyłącznie zalogowanych redaktorów.</p></section>
+    {content.sekcje.some((s) => s.typ === 'mapa') && <section><h2>Mapa Google</h2><p>Mapa dojazdu ładuje się z serwisu Google Maps (Google Ireland Ltd.) dopiero po kliknięciu „Pokaż mapę”. Od tej chwili Google może przetwarzać Twój adres IP i zapisywać własne pliki cookies – zgodnie z <a href="https://policies.google.com/privacy?hl=pl">polityką prywatności Google</a>.</p></section>}
   </main>
   <Footer content={content} />
 </Layout>

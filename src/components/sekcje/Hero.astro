@@ -1,0 +1,22 @@
+---
+import { Image } from 'emdash/ui';
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Przycisk from './Przycisk.astro';
+interface Props { s: Sekcja; content: Content }
+const { s } = Astro.props;
+---
+<section id={s.anchor} {...ed(s.edit)}>
+  <div class:list={['section grid items-center gap-12 py-20 md:py-28', s.zdjecie && 'md:grid-cols-2']}>
+    <div>
+      {s.nadtytul && <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-accent" {...ed(s.edit, 'nadtytul')}>{s.nadtytul}</p>}
+      <h1 class="mb-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-balance md:text-6xl" {...ed(s.edit, 'tytul')}>{s.tytul}</h1>
+      {s.opis && <p class="mb-10 max-w-2xl whitespace-pre-line text-lg text-muted" {...ed(s.edit, 'opis')}>{s.opis}</p>}
+      <Przycisk s={s} />
+    </div>
+    {s.zdjecie && (
+      <div {...ed(s.edit, 'zdjecie')}>
+        <Image image={s.zdjecie} priority class="aspect-[4/3] w-full rounded-2xl object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+      </div>
+    )}
+  </div>
+</section>

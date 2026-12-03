@@ -1,0 +1,24 @@
+---
+import { Image } from 'emdash/ui';
+import { ed, type Content, type Sekcja } from '../../lib/content';
+import Naglowek from './Naglowek.astro';
+interface Props { s: Sekcja; content: Content }
+const { s, content } = Astro.props;
+---
+<section id={s.anchor} class="border-t border-line" {...ed(s.edit)}>
+  <div class="section">
+    <Naglowek s={s} />
+    <ul class="grid grid-cols-2 gap-5 md:grid-cols-4">
+      {content.zespol.map((o) => (
+        <li {...ed(o.edit)}>
+          {o.zdjecie
+            ? <Image image={o.zdjecie} alt={o.zdjecie?.alt || o.imie} class="mb-4 aspect-square w-full rounded-xl object-cover" sizes="(min-width: 768px) 25vw, 50vw" />
+            : <div class="mb-4 grid aspect-square w-full place-items-center rounded-xl bg-surface text-4xl font-bold text-muted" aria-hidden="true">{String(o.imie).trim().charAt(0)}</div>}
+          <h3 class="font-bold" {...ed(o.edit, 'imie')}>{o.imie}</h3>
+          {o.rola && <p class="text-sm text-accent" {...ed(o.edit, 'rola')}>{o.rola}</p>}
+          {o.opis && <p class="mt-2 text-sm text-muted" {...ed(o.edit, 'opis')}>{o.opis}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

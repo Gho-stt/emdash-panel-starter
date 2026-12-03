@@ -17,13 +17,15 @@ const SITE_URL = 'https://twojadomena.pl';
 
 // Strony renderowane z bazy i trzymane w cache serwera. EmDash czyści cache po publikacji
 // (tagi = nazwy kolekcji), więc zmiany z panelu widać od razu.
-const cached = { maxAge: 3600, swr: 86_400, tags: ['strona', 'uslugi', 'pakiety', 'faq', 'dane_firmy', 'emdash:settings', 'all'] };
+const cached = { maxAge: 3600, swr: 86_400, tags: ['sekcje', 'uslugi', 'pakiety', 'faq', 'realizacje', 'opinie', 'zespol', 'dane_firmy', 'seo', 'emdash:settings', 'all'] };
 
 export default defineConfig({
   site: SITE_URL,
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   cache: { provider: memoryCache() },
+  // Język treści: bez tego EmDash zapisuje nowe wpisy z panelu jako „English”, a treści startowe są „pl”
+  i18n: { defaultLocale: 'pl', locales: ['pl'] },
   routeRules: {
     '/': cached,
     '/polityka-prywatnosci': cached,
