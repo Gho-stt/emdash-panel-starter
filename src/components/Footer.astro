@@ -1,0 +1,11 @@
+---
+import type { Content } from '../lib/content';
+interface Props { content: Content }
+const { firma } = Astro.props.content;
+---
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-page flex-wrap justify-between gap-4 px-6 py-8 text-sm text-muted">
+    <span>© {new Date().getFullYear()} {firma.pelna_nazwa || firma.nazwa}{firma.nip && ` · NIP ${firma.nip}`}</span>
+    <a href="/polityka-prywatnosci" class="text-muted">Polityka prywatności</a>
+  </div>
+</footer>

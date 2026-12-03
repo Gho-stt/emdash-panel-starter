@@ -1,0 +1,25 @@
+---
+import { ed, type Content } from '../lib/content';
+interface Props { content: Content }
+const { t, tEdit, pakiety } = Astro.props.content;
+---
+<section id="cennik" class="border-t border-line bg-surface">
+  <div class="section">
+    <h2 class="section-title mb-3" {...ed(tEdit, 'cennik_tytul')}>{t.cennik_tytul}</h2>
+    {t.cennik_opis && <p class="mb-10 max-w-2xl text-muted" {...ed(tEdit, 'cennik_opis')}>{t.cennik_opis}</p>}
+    <ul class="grid gap-5 md:grid-cols-3">
+      {pakiety.map((p) => (
+        <li class:list={['flex flex-col rounded-xl bg-bg p-6', p.wyrozniony ? 'border-2 border-accent' : 'border border-line']} {...ed(p.edit)}>
+          <h3 class="text-xl font-bold" {...ed(p.edit, 'nazwa')}>{p.nazwa}</h3>
+          {p.opis && <p class="mb-4 text-sm text-muted" {...ed(p.edit, 'opis')}>{p.opis}</p>}
+          <p class="mb-6 text-3xl font-extrabold" {...ed(p.edit, 'cena')}>{p.cena}</p>
+          <!-- Lista cech to pole wielowierszowe: edycja w panelu, nie na stronie -->
+          <ul class="mb-6 grow space-y-2 text-sm">
+            {p.cechy.map((c: string) => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">✓</span>{c}</li>)}
+          </ul>
+          <a href="#kontakt" class="btn">Wybieram<span class="sr-only"> pakiet {p.nazwa}</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

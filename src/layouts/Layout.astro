@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import type { Content } from '../lib/content';
+
+interface Props { content: Content; title?: string; description?: string; noindex?: boolean }
+const { content, noindex = false } = Astro.props;
+const title = Astro.props.title ?? content.t.seo_tytul ?? content.firma.nazwa;
+const description = Astro.props.description ?? content.t.seo_opis ?? '';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: content.firma.nazwa,
+  email: content.firma.email,
+  telephone: content.firma.telefon,
+  address: content.firma.adres,
+  url: Astro.site?.href,
+};
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Przejdź do treści</a>
+    <slot />
+  </body>
+</html>

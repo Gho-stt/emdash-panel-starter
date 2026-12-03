@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Uslugi from '../components/Uslugi.astro';
+import Cennik from '../components/Cennik.astro';
+import Faq from '../components/Faq.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Footer from '../components/Footer.astro';
+import { getContent } from '../lib/content';
+
+const content = await getContent();
+// Tagi cache: EmDash czyści tę stronę z cache po publikacji zmian w użytych wpisach
+if (Astro.cache?.enabled) for (const hint of content.cacheHints) Astro.cache.set(hint as any);
+// Przed pierwszą konfiguracją panelu baza nie zwraca treści – pokaż ekran zastępczy zamiast pustej strony
+const ready = Boolean(content.t.hero_tytul);
+if (!ready && Astro.cache?.enabled) Astro.cache.set(false);
+---
+{!ready ? (
+  <Layout content={content} title="Strona w przygotowaniu" noindex>
+    <main id="main" class="section grid min-h-dvh place-content-center text-center">
+      <h1 class="section-title mb-3">Strona w przygotowaniu</h1>
+      <p class="text-muted">Administrator: dokończ konfigurację w <a href="/_emdash/admin">panelu</a>.</p>
+    </main>
+  </Layout>
+) : (
+<Layout content={content}>
+  <Header content={content} />
+  <main id="main">
+    <Hero content={content} />
+    <Uslugi content={content} />
+    <Cennik content={content} />
+    <Faq content={content} />
+    <Kontakt content={content} />
+  </main>
+  <Footer content={content} />
+</Layout>
+)}

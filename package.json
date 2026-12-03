@@ -1,0 +1,37 @@
+{
+  "name": "emdash-panel-starter",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wzór strony Astro z panelem EmDash (edycja live, podgląd, logowanie Google/e-mail) pod serwer Node (VPS OVH).",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "astro": "astro",
+    "skills:install": "node scripts/install-skills.mjs",
+    "backup": "bash deploy/backup.sh"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.1.15",
+    "@astrojs/react": "7.1.9",
+    "@kacper/emdash-podglad": "file:./plugins/podglad",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "emdash": "1.7.0",
+    "nodemailer": "10.6.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2"
+  }
+}

@@ -1,0 +1,22 @@
+---
+// SZABLON do uzupełnienia pod konkretną firmę – to nie jest porada prawna.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getContent } from '../lib/content';
+const content = await getContent();
+if (Astro.cache?.enabled) for (const hint of content.cacheHints) Astro.cache.set(hint as any);
+const f = content.firma;
+---
+<Layout content={content} title={`Polityka prywatności – ${f.nazwa}`} description="Informacje o przetwarzaniu danych osobowych.">
+  <Header content={content} />
+  <main id="main" class="section max-w-3xl space-y-8 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_li]:ml-5 [&_li]:list-disc">
+    <h1 class="section-title mb-0">Polityka prywatności</h1>
+    <section><h2>Administrator danych</h2><p>{f.pelna_nazwa || f.nazwa}, {f.adres}, NIP {f.nip}. Kontakt: <a href={`mailto:${f.email}`}>{f.email}</a>.</p></section>
+    <section><h2>Cel i podstawa</h2><p>Dane z formularza kontaktowego (imię, e-mail, treść) przetwarzamy, aby odpowiedzieć na zapytanie – na podstawie zgody (art. 6 ust. 1 lit. a RODO) i działań przed zawarciem umowy (art. 6 ust. 1 lit. b RODO).</p></section>
+    <section><h2>Odbiorcy</h2><ul><li>OVH Sp. z o.o. – hosting strony i poczty (serwery w UE).</li></ul></section>
+    <section><h2>Okres i prawa</h2><p>Dane przechowujemy do 12 miesięcy od ostatniego kontaktu. Masz prawo dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia danych, sprzeciwu, cofnięcia zgody i skargi do Prezesa UODO.</p></section>
+    <section><h2>Cookies</h2><p>Strona nie używa plików cookies śledzących ani analityki. Pliki cookies panelu administracyjnego dotyczą wyłącznie zalogowanych redaktorów.</p></section>
+  </main>
+  <Footer content={content} />
+</Layout>

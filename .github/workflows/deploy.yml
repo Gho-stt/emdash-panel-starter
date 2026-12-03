@@ -1,0 +1,27 @@
+# Każdy push na main → logowanie SSH na VPS i uruchomienie deploy/deploy.sh.
+# Sekrety repozytorium (GitHub → Settings → Secrets and variables → Actions):
+#   VPS_HOST (IP lub domena), VPS_USER (np. strona), VPS_SSH_KEY (klucz prywatny), VPS_APP_DIR (np. /home/strona/app)
+name: Wdrożenie na VPS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wdróż przez SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          APP_DIR: ${{ secrets.VPS_APP_DIR }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          ssh "$USER@$HOST" "cd '$APP_DIR' && bash deploy/deploy.sh"

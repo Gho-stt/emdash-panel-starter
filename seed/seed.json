@@ -1,0 +1,541 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "pl",
+  "meta": {
+    "name": "Wzór: strona z panelem",
+    "description": "Onepage z edytowalnymi sekcjami: nagłówek, usługi, cennik, FAQ, kontakt",
+    "author": "kacper.dev"
+  },
+  "settings": {
+    "title": "Firma Przykład",
+    "tagline": "Krótki opis firmy",
+    "timezone": "Europe/Warsaw"
+  },
+  "collections": [
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "group": "Strona główna",
+      "editLocking": true,
+      "slug": "strona",
+      "label": "Teksty sekcji",
+      "labelSingular": "Teksty sekcji",
+      "icon": "house",
+      "sortOrder": 1,
+      "titleField": "nazwa",
+      "admin": {
+        "quickCreate": false
+      },
+      "description": "Nagłówki i opisy sekcji strony głównej oraz opis w Google.",
+      "fields": [
+        {
+          "slug": "nazwa",
+          "label": "Nazwa (widoczna tylko w panelu)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "hero_nadtytul",
+          "label": "Nagłówek: mały napis nad tytułem",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "hero_tytul",
+          "label": "Nagłówek: główny tytuł",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 90
+          }
+        },
+        {
+          "slug": "hero_opis",
+          "label": "Nagłówek: opis pod tytułem",
+          "type": "text",
+          "validation": {
+            "maxLength": 280
+          }
+        },
+        {
+          "slug": "hero_przycisk",
+          "label": "Nagłówek: tekst przycisku",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
+          "slug": "uslugi_tytul",
+          "label": "Usługi: tytuł sekcji",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 90
+          }
+        },
+        {
+          "slug": "cennik_tytul",
+          "label": "Cennik: tytuł sekcji",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "cennik_opis",
+          "label": "Cennik: opis pod tytułem",
+          "type": "text",
+          "validation": {
+            "maxLength": 240
+          }
+        },
+        {
+          "slug": "faq_tytul",
+          "label": "FAQ: tytuł sekcji",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "kontakt_tytul",
+          "label": "Kontakt: tytuł sekcji",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "kontakt_opis",
+          "label": "Kontakt: opis",
+          "type": "text",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "seo_tytul",
+          "label": "Google: tytuł w wynikach (do 60 znaków)",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 65
+          }
+        },
+        {
+          "slug": "seo_opis",
+          "label": "Google: opis w wynikach (120–160 znaków)",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 170
+          }
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "group": "Strona główna",
+      "editLocking": true,
+      "slug": "uslugi",
+      "label": "Usługi",
+      "labelSingular": "Usługa",
+      "icon": "squares-four",
+      "sortOrder": 2,
+      "titleField": "tytul",
+      "admin": {
+        "listColumns": [
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "tytul",
+          "label": "Nazwa usługi",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 40
+          }
+        },
+        {
+          "slug": "opis",
+          "label": "Krótki opis",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 160
+          }
+        },
+        {
+          "slug": "ikona",
+          "label": "Ikona",
+          "type": "select",
+          "required": true,
+          "defaultValue": "gwiazda",
+          "validation": {
+            "options": [
+              "gwiazda",
+              "narzedzia",
+              "koszyk",
+              "lupa",
+              "tarcza",
+              "rakieta"
+            ]
+          }
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "group": "Strona główna",
+      "editLocking": true,
+      "slug": "pakiety",
+      "label": "Cennik",
+      "labelSingular": "Pakiet",
+      "icon": "tag",
+      "sortOrder": 3,
+      "titleField": "nazwa",
+      "admin": {
+        "listColumns": [
+          "cena",
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "nazwa",
+          "label": "Nazwa pakietu",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
+          "slug": "opis",
+          "label": "Jedno zdanie opisu",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "cena",
+          "label": "Cena (np. od 1 500 zł)",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
+          "slug": "cechy",
+          "label": "Co zawiera (każda pozycja w nowej linii)",
+          "type": "text",
+          "validation": {
+            "maxLength": 400
+          }
+        },
+        {
+          "slug": "wyrozniony",
+          "label": "Wyróżnij pakiet",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "group": "Strona główna",
+      "editLocking": true,
+      "slug": "faq",
+      "label": "FAQ",
+      "labelSingular": "Pytanie",
+      "icon": "question",
+      "sortOrder": 4,
+      "titleField": "pytanie",
+      "admin": {
+        "listColumns": [
+          "kolejnosc"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "pytanie",
+          "label": "Pytanie",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "odpowiedz",
+          "label": "Odpowiedź",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "kolejnosc",
+          "label": "Kolejność (mniejsza = wyżej)",
+          "type": "integer",
+          "indexed": true,
+          "required": true,
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "group": "Ustawienia",
+      "editLocking": true,
+      "slug": "dane_firmy",
+      "label": "Dane firmy",
+      "labelSingular": "Dane firmy",
+      "icon": "buildings",
+      "sortOrder": 5,
+      "titleField": "nazwa",
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "nazwa",
+          "label": "Nazwa firmy (w nagłówku)",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 40
+          }
+        },
+        {
+          "slug": "logo",
+          "label": "Logo (PNG/SVG/WebP)",
+          "type": "image",
+          "validation": {
+            "allowedMimeTypes": [
+              "image/png",
+              "image/svg+xml",
+              "image/webp"
+            ]
+          }
+        },
+        {
+          "slug": "email",
+          "label": "E-mail",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+          }
+        },
+        {
+          "slug": "telefon",
+          "label": "Telefon",
+          "type": "string",
+          "validation": {
+            "pattern": "^[+0-9 ()-]{9,20}$"
+          }
+        },
+        {
+          "slug": "adres",
+          "label": "Adres",
+          "type": "string"
+        },
+        {
+          "slug": "nip",
+          "label": "NIP",
+          "type": "string"
+        },
+        {
+          "slug": "pelna_nazwa",
+          "label": "Pełna nazwa firmy (RODO, polityka prywatności)",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "strona": [
+      {
+        "id": "strona-glowna",
+        "status": "published",
+        "data": {
+          "nazwa": "Strona główna",
+          "hero_nadtytul": "Firma Przykład · Warszawa",
+          "hero_tytul": "Tytuł, który mówi, co robisz i dla kogo.",
+          "hero_opis": "Jedno, dwa zdania o tym, co klient zyskuje. Ten tekst zmienisz w panelu albo klikając go na stronie w trybie edycji.",
+          "hero_przycisk": "Zapytaj o wycenę",
+          "uslugi_tytul": "W czym możemy pomóc",
+          "cennik_tytul": "Cennik",
+          "cennik_opis": "Ceny orientacyjne. Dokładną wycenę przygotujemy po krótkiej rozmowie.",
+          "faq_tytul": "Częste pytania",
+          "kontakt_tytul": "Napisz do nas",
+          "kontakt_opis": "Odpowiadamy w ciągu jednego dnia roboczego.",
+          "seo_tytul": "Firma Przykład – krótki opis usług",
+          "seo_opis": "Opis strony w wynikach Google: czym zajmuje się firma, gdzie działa i dlaczego warto się odezwać."
+        }
+      }
+    ],
+    "uslugi": [
+      {
+        "id": "usluga-1",
+        "status": "published",
+        "data": {
+          "tytul": "Usługa pierwsza",
+          "opis": "Krótki opis korzyści dla klienta w jednym, dwóch zdaniach.",
+          "ikona": "gwiazda",
+          "kolejnosc": 10
+        }
+      },
+      {
+        "id": "usluga-2",
+        "status": "published",
+        "data": {
+          "tytul": "Usługa druga",
+          "opis": "Krótki opis korzyści dla klienta w jednym, dwóch zdaniach.",
+          "ikona": "narzedzia",
+          "kolejnosc": 20
+        }
+      },
+      {
+        "id": "usluga-3",
+        "status": "published",
+        "data": {
+          "tytul": "Usługa trzecia",
+          "opis": "Krótki opis korzyści dla klienta w jednym, dwóch zdaniach.",
+          "ikona": "tarcza",
+          "kolejnosc": 30
+        }
+      }
+    ],
+    "pakiety": [
+      {
+        "id": "pakiet-1",
+        "status": "published",
+        "data": {
+          "nazwa": "Podstawowy",
+          "opis": "Na dobry początek",
+          "cena": "od 500 zł",
+          "cechy": "pozycja pierwsza\npozycja druga\npozycja trzecia",
+          "wyrozniony": false,
+          "kolejnosc": 10
+        }
+      },
+      {
+        "id": "pakiet-2",
+        "status": "published",
+        "data": {
+          "nazwa": "Standard",
+          "opis": "Najczęściej wybierany",
+          "cena": "od 1 200 zł",
+          "cechy": "wszystko z pakietu Podstawowy\npozycja dodatkowa\nwsparcie po wdrożeniu",
+          "wyrozniony": true,
+          "kolejnosc": 20
+        }
+      },
+      {
+        "id": "pakiet-3",
+        "status": "published",
+        "data": {
+          "nazwa": "Premium",
+          "opis": "Pełna obsługa",
+          "cena": "od 2 500 zł",
+          "cechy": "wszystko z pakietu Standard\nindywidualne ustalenia\npriorytetowy kontakt",
+          "wyrozniony": false,
+          "kolejnosc": 30
+        }
+      }
+    ],
+    "faq": [
+      {
+        "id": "faq-1",
+        "status": "published",
+        "data": {
+          "pytanie": "Ile to trwa?",
+          "odpowiedz": "Odpowiedź na częste pytanie. Zmienisz ją w panelu w sekcji FAQ.",
+          "kolejnosc": 10
+        }
+      },
+      {
+        "id": "faq-2",
+        "status": "published",
+        "data": {
+          "pytanie": "Ile to kosztuje?",
+          "odpowiedz": "Ceny orientacyjne są w cenniku powyżej. Dokładna wycena po rozmowie.",
+          "kolejnosc": 20
+        }
+      },
+      {
+        "id": "faq-3",
+        "status": "published",
+        "data": {
+          "pytanie": "Jak się skontaktować?",
+          "odpowiedz": "Najszybciej przez formularz poniżej albo telefonicznie.",
+          "kolejnosc": 30
+        }
+      }
+    ],
+    "dane_firmy": [
+      {
+        "id": "dane-firmy",
+        "status": "published",
+        "data": {
+          "nazwa": "Firma Przykład",
+          "email": "kontakt@twojadomena.pl",
+          "telefon": "+48 000 000 000",
+          "adres": "ul. Przykładowa 1, 00-001 Warszawa",
+          "nip": "0000000000",
+          "pelna_nazwa": "Firma Przykład Jan Kowalski"
+        }
+      }
+    ]
+  }
+}

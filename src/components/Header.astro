@@ -1,0 +1,20 @@
+---
+import { ed, type Content } from '../lib/content';
+interface Props { content: Content }
+const { firma, logoUrl, t } = Astro.props.content;
+---
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+  <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-6 py-4">
+    <a href="/" class="flex items-center gap-2 font-bold text-ink no-underline">
+      {logoUrl && <img src={logoUrl} alt="" width="32" height="32" class="size-8 object-contain" />}
+      <span {...ed(firma.edit, 'nazwa')}>{firma.nazwa}</span>
+    </a>
+    <nav aria-label="Główna" class="hidden gap-6 text-sm md:flex">
+      <a href="/#uslugi" class="text-muted no-underline hover:text-ink">Usługi</a>
+      <a href="/#cennik" class="text-muted no-underline hover:text-ink">Cennik</a>
+      <a href="/#faq" class="text-muted no-underline hover:text-ink">FAQ</a>
+      <a href="/#kontakt" class="text-muted no-underline hover:text-ink">Kontakt</a>
+    </nav>
+    <a href="/#kontakt" class="btn min-h-10 px-4 text-sm">{t.hero_przycisk}</a>
+  </div>
+</header>

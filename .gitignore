@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+# baza SQLite i wgrane pliki – dane klienta, nie kod
+data/*
+!data/.gitkeep
+.claude/skills/
+.DS_Store
+backups/
